@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>True Cone Shouts</moduleName>
+  <moduleImage path="" />
+
+  <requiredInstallFiles>
+    <folder source="core" destination="" priority="0" />
+  </requiredInstallFiles>
+
+  <installSteps order="Explicit">
+    <installStep name="Optional Patches">
+      <optionalFileGroups order="Explicit">
+        <group name="Soul Tear" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="SoulTearCone">
+              <description>Optional patch for Forceful Tongue users. Converts Soul Tear into a cone projectile so True Cone Shouts can widen its VFX. Requires ForcefulTongue.esp and should load after it.</description>
+              <files>
+                <folder source="optional/SoulTearCone" destination="" priority="0" />
+              </files>
+              <typeDescriptor>
+                <dependencyType>
+                  <defaultType name="Optional" />
+                  <patterns>
+                    <pattern>
+                      <dependencies operator="And">
+                        <fileDependency file="ForcefulTongue.esp" state="Active" />
+                      </dependencies>
+                      <type name="Recommended" />
+                    </pattern>
+                  </patterns>
+                </dependencyType>
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

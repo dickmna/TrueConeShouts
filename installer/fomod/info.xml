@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fomod>
+  <Name>True Cone Shouts</Name>
+  <Author>Codex</Author>
+  <Version>1.2.0</Version>
+  <Description>SKSE runtime plugin that widens shout cone collision and VFX. Includes an optional SoulTearCone patch for Forceful Tongue users.</Description>
+</fomod>
