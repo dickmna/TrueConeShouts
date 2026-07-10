@@ -42,6 +42,7 @@ SoulTearCone changes Soul Tear as follows:
 - uses the original Dawnguard Soul Tear projectile NIF
 - keeps third-word Soul Tear damage at vanilla `300` EFIT magnitude
 - preserves Dawnguard's release sounds for all three Soul Tear words
+- uses stable vanilla English names and descriptions for overridden records
 - keeps timed reanimation at 60 seconds
 - removes the Soul Tear reanimate magic effect condition and raises only the reanimation magnitude
 - adds a hidden commanded-actor-limit perk while the reanimation effect is active
@@ -116,7 +117,7 @@ The log is written to the normal SKSE log directory as `ConeShoutRuntimeVisuals.
 
 ## Installation
 
-Install the archive with Vortex or Mod Organizer 2. The FOMOD first page requires the main DLL and INI; the second page optionally installs SoulTearCone. Version 1.3.1 maps `core/Data` directly to the mod data root. The installed main-file layout is:
+Install the archive with Vortex or Mod Organizer 2. The FOMOD first page requires the main DLL and INI; the second page optionally installs SoulTearCone. Version 1.3.1 and newer map `core/Data` directly to the mod data root. The installed main-file layout is:
 
 ```text
 Data/SKSE/Plugins/ConeShoutRuntimeVisuals.dll
