@@ -2,7 +2,7 @@
 
 True Cone Shouts is a Skyrim SE/AE SKSE plugin that widens narrow cone shout collision and runtime VFX without requiring an ESP.
 
-Version 1.2.0 added limited inner-core visual scaling for Soul Tear-style projectile assets, so widened cone haze does not leave the central projectile visually undersized. Version 1.3.0 makes the optional SoulTearCone overhaul standalone and restructures the installer into a required main-file page followed by an optional Soul Tear page.
+Version 1.2.0 added limited inner-core visual scaling for Soul Tear-style projectile assets, so widened cone haze does not leave the central projectile visually undersized. Version 1.3.0 makes the optional SoulTearCone overhaul standalone and restructures the installer into a required main-file page followed by an optional Soul Tear page. Version 1.3.1 fixes the MO2 main-file data-root mapping.
 
 ## Contents
 

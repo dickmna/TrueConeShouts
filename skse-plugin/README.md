@@ -116,7 +116,7 @@ The log is written to the normal SKSE log directory as `ConeShoutRuntimeVisuals.
 
 ## Installation
 
-Install the archive with Vortex or Mod Organizer 2. The FOMOD first page requires the main DLL and INI; the second page optionally installs SoulTearCone. The main-file layout is:
+Install the archive with Vortex or Mod Organizer 2. The FOMOD first page requires the main DLL and INI; the second page optionally installs SoulTearCone. Version 1.3.1 maps `core/Data` directly to the mod data root. The installed main-file layout is:
 
 ```text
 Data/SKSE/Plugins/ConeShoutRuntimeVisuals.dll

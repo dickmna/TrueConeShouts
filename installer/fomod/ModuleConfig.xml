@@ -11,7 +11,8 @@
             <plugin name="True Cone Shouts Main File">
               <description>Required SKSE plugin and configuration for widened shout collision and runtime VFX.</description>
               <files>
-                <folder source="core" destination="" priority="0" />
+                <folder source="core/Data" destination="" priority="0" />
+                <file source="core/README.md" destination="Docs/True Cone Shouts/README.md" priority="0" />
               </files>
               <typeDescriptor>
                 <type name="Required" />
