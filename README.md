@@ -2,7 +2,7 @@
 
 True Cone Shouts is a Skyrim SE/AE SKSE plugin that widens narrow cone shout collision and runtime VFX without requiring an ESP.
 
-Version 1.2.0 also adds limited inner-core visual scaling for Soul Tear-style projectile assets, so widened cone haze does not leave the central projectile visually undersized.
+Version 1.2.0 added limited inner-core visual scaling for Soul Tear-style projectile assets, so widened cone haze does not leave the central projectile visually undersized. Version 1.3.0 makes the optional SoulTearCone overhaul standalone and restructures the installer into a required main-file page followed by an optional Soul Tear page.
 
 ## Contents
 
@@ -28,18 +28,19 @@ It requires:
 
 ## Optional FOMOD Component
 
-`SoulTearCone.esp` is an optional FOMOD component for Forceful Tongue users.
+`SoulTearCone.esp` is an optional standalone FOMOD component for vanilla Dawnguard Soul Tear. It has no gameplay-mod dependency.
 
 It:
 
-- converts Forceful Tongue's Soul Tear hit effects to a cone projectile
+- converts vanilla Dawnguard Soul Tear hit effects to a cone projectile
 - uses the original Dawnguard Soul Tear projectile NIF
 - keeps third-word Soul Tear damage at vanilla `300` EFIT magnitude
+- preserves Dawnguard's release sounds for all three Soul Tear words
 - keeps timed reanimation at 60 seconds
 - removes the Soul Tear reanimate condition and raises only reanimation magnitude
 - adds a hidden commanded-actor-limit perk while reanimation is active
 
-Load `SoulTearCone.esp` after `ForcefulTongue.esp`.
+Load `SoulTearCone.esp` after any other plugin that edits Dawnguard Soul Tear records.
 
 ## Build
 

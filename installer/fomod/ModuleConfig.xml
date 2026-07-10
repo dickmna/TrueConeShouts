@@ -3,32 +3,36 @@
   <moduleName>True Cone Shouts</moduleName>
   <moduleImage path="" />
 
-  <requiredInstallFiles>
-    <folder source="core" destination="" priority="0" />
-  </requiredInstallFiles>
-
   <installSteps order="Explicit">
-    <installStep name="Optional Patches">
+    <installStep name="Main File">
+      <optionalFileGroups order="Explicit">
+        <group name="True Cone Shouts" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="True Cone Shouts Main File">
+              <description>Required SKSE plugin and configuration for widened shout collision and runtime VFX.</description>
+              <files>
+                <folder source="core" destination="" priority="0" />
+              </files>
+              <typeDescriptor>
+                <type name="Required" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+
+    <installStep name="Optional Soul Tear Overhaul">
       <optionalFileGroups order="Explicit">
         <group name="Soul Tear" type="SelectAny">
           <plugins order="Explicit">
             <plugin name="SoulTearCone">
-              <description>Optional patch for Forceful Tongue users. Converts Soul Tear into a cone projectile so True Cone Shouts can widen its VFX. Requires ForcefulTongue.esp and should load after it.</description>
+              <description>Optional standalone Dawnguard Soul Tear overhaul. Adds the cone projectile, vanilla magnitude damage, and 60-second unrestricted reanimation. No gameplay-mod dependency.</description>
               <files>
                 <folder source="optional/SoulTearCone" destination="" priority="0" />
               </files>
               <typeDescriptor>
-                <dependencyType>
-                  <defaultType name="Optional" />
-                  <patterns>
-                    <pattern>
-                      <dependencies operator="And">
-                        <fileDependency file="ForcefulTongue.esp" state="Active" />
-                      </dependencies>
-                      <type name="Recommended" />
-                    </pattern>
-                  </patterns>
-                </dependencyType>
+                <type name="Optional" />
               </typeDescriptor>
             </plugin>
           </plugins>

@@ -34,15 +34,14 @@ Examples verified from local plugin records:
 
 ## Optional File: SoulTearCone
 
-`SoulTearCone.esp` is an optional companion patch for users who run Forceful Tongue and want Soul Tear to behave like a cone projectile shout under True Cone Shouts.
-
-Install it only if `ForcefulTongue.esp` is installed. Load it after `ForcefulTongue.esp`.
+`SoulTearCone.esp` is an optional standalone overhaul for vanilla Dawnguard Soul Tear. It has no gameplay-mod dependency. Load it after any other plugin that edits Dawnguard Soul Tear records.
 
 SoulTearCone changes Soul Tear as follows:
 
-- converts Forceful Tongue's Soul Tear hit effects to a cone projectile
+- converts vanilla Dawnguard Soul Tear hit effects to a cone projectile
 - uses the original Dawnguard Soul Tear projectile NIF
 - keeps third-word Soul Tear damage at vanilla `300` EFIT magnitude
+- preserves Dawnguard's release sounds for all three Soul Tear words
 - keeps timed reanimation at 60 seconds
 - removes the Soul Tear reanimate magic effect condition and raises only the reanimation magnitude
 - adds a hidden commanded-actor-limit perk while the reanimation effect is active
@@ -117,7 +116,7 @@ The log is written to the normal SKSE log directory as `ConeShoutRuntimeVisuals.
 
 ## Installation
 
-Install the archive with Vortex or Mod Organizer 2. The package layout is:
+Install the archive with Vortex or Mod Organizer 2. The FOMOD first page requires the main DLL and INI; the second page optionally installs SoulTearCone. The main-file layout is:
 
 ```text
 Data/SKSE/Plugins/ConeShoutRuntimeVisuals.dll

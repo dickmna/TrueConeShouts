@@ -14,27 +14,23 @@ var outputRoot = args.Length > 1
 var skyrimKey = ModKey.FromNameAndExtension("Skyrim.esm");
 var updateKey = ModKey.FromNameAndExtension("Update.esm");
 var dawnguardKey = ModKey.FromNameAndExtension("Dawnguard.esm");
-var dragonbornKey = ModKey.FromNameAndExtension("Dragonborn.esm");
-var forcefulKey = ModKey.FromNameAndExtension("ForcefulTongue.esp");
 var patchKey = ModKey.FromNameAndExtension("SoulTearCone.esp");
 
 var skyrimPath = Path.Combine(gameData, "Skyrim.esm");
 var dawnguardPath = Path.Combine(gameData, "Dawnguard.esm");
-var forcefulPath = Path.Combine(gameData, "ForcefulTongue.esp");
 
-if (!File.Exists(skyrimPath) || !File.Exists(dawnguardPath) || !File.Exists(forcefulPath))
+if (!File.Exists(skyrimPath) || !File.Exists(dawnguardPath))
 {
     throw new FileNotFoundException($"Required masters were not found under {gameData}");
 }
 
 using var skyrim = SkyrimMod.CreateFromBinaryOverlay(skyrimPath, SkyrimRelease.SkyrimSE);
 using var dawnguard = SkyrimMod.CreateFromBinaryOverlay(dawnguardPath, SkyrimRelease.SkyrimSE);
-using var forceful = SkyrimMod.CreateFromBinaryOverlay(forcefulPath, SkyrimRelease.SkyrimSE);
 
-var masters = new[] { skyrimKey, updateKey, dawnguardKey, dragonbornKey, forcefulKey };
+var masters = new[] { skyrimKey, updateKey, dawnguardKey };
 var patch = new SkyrimMod(patchKey, SkyrimRelease.SkyrimSE);
 patch.ModHeader.Author = "Codex";
-patch.ModHeader.Description = "Soul Tear Cone optional patch for True Cone Shouts. Requires ForcefulTongue.esp. Converts Soul Tear into a cone projectile with original Soul Tear projectile art, vanilla Soul Tear damage in EFIT magnitude, True Cone Shouts visual scaling compatibility, and no level/category limit on timed reanimation.";
+patch.ModHeader.Description = "Standalone Soul Tear overhaul for True Cone Shouts. Requires Dawnguard only. Converts vanilla Soul Tear into a cone projectile with original Soul Tear art, vanilla damage in EFIT magnitude, runtime visual scaling compatibility, and no level/category limit on timed reanimation.";
 patch.ModHeader.MasterReferences.Clear();
 foreach (var master in masters)
 {
@@ -66,7 +62,7 @@ foreach (var (group, formId, editorId) in new (IGroupGetter<IMagicEffectGetter> 
     (dawnguard.MagicEffects, 0x007CB5, "DLC01_SoulTearDamageFFAimed"),
     (dawnguard.MagicEffects, 0x015714, "DLC1VoiceSoulrendBlankHostile"),
     (dawnguard.MagicEffects, 0x01AA33, "DLC1VoiceSoulrendBlankHostile02"),
-    (forceful.MagicEffects, 0x007CB3, "FT_DLC1VoiceSoulTearTrapFFActor"),
+    (dawnguard.MagicEffects, 0x007CB3, "DLC01_SoulTearTrapFFActor"),
 })
 {
     var source = GetRecord(group, dawnguardKey, formId, editorId);
@@ -75,24 +71,24 @@ foreach (var (group, formId, editorId) in new (IGroupGetter<IMagicEffectGetter> 
     effect.Projectile.SetTo(coneProjectile.FormKey);
 }
 
-var soulTear1 = patch.Spells.GetOrAddAsOverride(GetRecord(forceful.Spells, dawnguardKey, 0x015716, "FT_DLC1VoiceSoulTear1"));
+var soulTear1 = patch.Spells.GetOrAddAsOverride(vanillaSoulTear1);
 soulTear1.Flags = SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect;
 soulTear1.Effects.Clear();
 soulTear1.Effects.Add(CopyEffect(vanillaSoulTear1, new FormKey(dawnguardKey, 0x015714), magnitude: 0.5f));
 
-var soulTear2 = patch.Spells.GetOrAddAsOverride(GetRecord(forceful.Spells, dawnguardKey, 0x015715, "FT_DLC1VoiceSoulTear2"));
+var soulTear2 = patch.Spells.GetOrAddAsOverride(vanillaSoulTear2);
 soulTear2.Flags = SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect;
 soulTear2.Effects.Clear();
 soulTear2.Effects.Add(CopyEffect(vanillaSoulTear2, new FormKey(dawnguardKey, 0x01AA33), magnitude: 0.5f));
 
-var soulTear3 = patch.Spells.GetOrAddAsOverride(GetRecord(forceful.Spells, dawnguardKey, 0x0038BD, "FT_DLC1VoiceSoulTear3"));
+var soulTear3 = patch.Spells.GetOrAddAsOverride(vanillaSoulTear3);
 soulTear3.Flags = SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect;
 soulTear3.Effects.Clear();
 soulTear3.Effects.Add(CopyEffect(vanillaSoulTear3, new FormKey(dawnguardKey, 0x007CB5), magnitude: 300.0f));
 soulTear3.Effects.Add(CopyEffect(vanillaSoulTear3, new FormKey(dawnguardKey, 0x007CB3)));
 soulTear3.Effects.Add(CopyEffect(vanillaSoulTear3, new FormKey(dawnguardKey, 0x016874)));
 
-var reanimateEffectSource = GetRecord(forceful.MagicEffects, dawnguardKey, 0x007CB4, "FT_DLC1VoiceSoulTearReanimateFFAimed");
+var reanimateEffectSource = GetRecord(dawnguard.MagicEffects, dawnguardKey, 0x007CB4, "DLC01_SoulTearReanimateFFAimed");
 var reanimateEffect = patch.MagicEffects.GetOrAddAsOverride(reanimateEffectSource);
 reanimateEffect.Conditions.Clear();
 reanimateEffect.TargetType = TargetType.TargetActor;
@@ -145,24 +141,24 @@ File.WriteAllText(
 
     Requirements:
 
-    - Dawnguard
-    - ForcefulTongue.esp
+    - Skyrim SE/AE with Dawnguard
     - True Cone Shouts 1.2.0 or newer, if you want the enlarged cone VFX
 
     What it changes:
 
-    - Converts Forceful Tongue's Soul Tear damage and soul-trap hit effects to a new Cone projectile.
+    - Converts vanilla Dawnguard Soul Tear damage and soul-trap hit effects to a new Cone projectile.
     - Uses the original Dawnguard Soul Tear projectile NIF: `DLC01\Magic\DLC01_SoulRendProjectile.nif`.
     - Keeps the source records as Voice spells so True Cone Shouts can scale the cone projectile VFX.
     - Keeps vanilla third-word Soul Tear damage at 300, stored as EFIT magnitude for magnitude-scaling mods.
-    - Uses Soul Tear Instant Death style first/second-word stagger magnitudes without adding Forceful Tongue's extra damage.
+    - Uses Soul Tear Instant Death style first/second-word stagger magnitudes.
+    - Preserves Dawnguard's release sounds for all three Soul Tear words.
     - Keeps timed reanimation at 60 seconds.
     - Removes the Soul Tear reanimate magic effect condition and raises only the reanimation magnitude to 99999.
     - Applies a hidden perk that raises commanded actor limit by 100 while the reanimation effect is active.
 
     Load order:
 
-    - Load after `ForcefulTongue.esp`.
+    - Load after any other plugin that edits Dawnguard Soul Tear records.
     - Install True Cone Shouts as the main file.
     - Install this as the optional SoulTearCone file.
     """);

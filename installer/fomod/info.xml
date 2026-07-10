@@ -2,6 +2,6 @@
 <fomod>
   <Name>True Cone Shouts</Name>
   <Author>Codex</Author>
-  <Version>1.2.0</Version>
-  <Description>SKSE runtime plugin that widens shout cone collision and VFX. Includes an optional SoulTearCone patch for Forceful Tongue users.</Description>
+  <Version>1.3.0</Version>
+  <Description>Required True Cone Shouts SKSE main file with an optional standalone Dawnguard Soul Tear overhaul.</Description>
 </fomod>
