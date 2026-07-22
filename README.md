@@ -1,63 +1,86 @@
 # True Cone Shouts
 
-True Cone Shouts is a Skyrim SE/AE SKSE plugin that widens narrow cone shout collision and runtime VFX without requiring an ESP.
+True Cone Shouts is an SKSE/CommonLibSSE-NG runtime plugin for Skyrim SE/AE.
+It widens eligible shout cone collision and enlarges the original projectile VFX
+without replacing NIF files.
 
-Version 1.2.0 added limited inner-core visual scaling for Soul Tear-style projectile assets, so widened cone haze does not leave the central projectile visually undersized. Version 1.3.0 makes the optional SoulTearCone overhaul standalone and restructures the installer into a required main-file page followed by an optional Soul Tear page.
+## Version 1.3.1
 
-## Contents
+- Applies to any runtime `ConeProjectile` cast by a `VoicePower`, including
+  compatible mod-added shouts and shouts used by the player, NPCs, and dragons.
+- Raises narrow cone collision to a 15-degree minimum and raises a smaller
+  initial collision radius to 32.
+- Starts the original VFX at `4.0x`, then applies the uncapped relative
+  cone-envelope multiplier from the older v1.4.7 experiment.
+- Uses non-accumulating `2.2` density compensation so enlarged translucent and
+  additive effects retain their visual weight.
+- Excludes Cyclone and Bend Will from density compensation only. Their collision
+  and VFX enlargement remain active.
+- Moves the complete VFX root upward by a constant 120 world units while
+  following the projectile's current position. The offset is not multiplied by
+  distance or scale and does not reposition individual child nodes.
+- Keeps Soul Tear on its original Dawnguard NIF. No NIF assets are included.
 
-- `skse-plugin/` - CommonLibSSE-NG plugin source for `ConeShoutRuntimeVisuals.dll`.
-- `tools/SoulTearConeBuilder/` - Mutagen-based builder for the optional `SoulTearCone.esp` patch.
-- `installer/fomod/` - FOMOD metadata for the combined installer.
-- `release-notes/` - Nexus-style release notes.
+## VFX scaling
 
-## Main File
-
-The main plugin installs:
+The visual scale uses the original projectile radius on both sides of the
+relative envelope calculation:
 
 ```text
-Data/SKSE/Plugins/ConeShoutRuntimeVisuals.dll
-Data/SKSE/Plugins/ConeShoutRuntimeVisuals.ini
+finalScale(d) = 4.0
+              * (originalInitialRadius + d * targetConeTangent)
+              / (originalInitialRadius + d * originalConeTangent)
 ```
 
-It requires:
+The initial collision-radius increase is intentionally excluded from this visual
+ratio, so every eligible VFX starts at exactly `4.0x`. There is no damping and
+no upper clamp. A typical cone widened from 10 to 15 degrees approaches about
+`6.08x` over long distance.
+
+## FOMOD choices
+
+1. **True Cone Shouts Main File** - required DLL, INI, and documentation.
+2. **SoulTearCone** - optional standalone Dawnguard Soul Tear overhaul retained
+   from v1.2.1. It converts Soul Tear to cone delivery, preserves the original
+   NIF and release sounds, keeps third-word damage at 300, and retains the
+   60-second unrestricted reanimation and commanded-actor-limit changes.
+
+`SoulTearCone.esp` has no gameplay-mod dependency. Load it after any other
+plugin that edits Dawnguard Soul Tear records.
+
+## Requirements
 
 - SKSE64
 - Address Library for SKSE Plugins
-- Skyrim SE/AE runtime supported by CommonLibSSE-NG
+- A Skyrim SE/AE runtime supported by CommonLibSSE-NG
+- Dawnguard for the optional SoulTearCone component
 
-## Optional FOMOD Component
+## Installation
 
-`SoulTearCone.esp` is an optional standalone FOMOD component for vanilla Dawnguard Soul Tear. It has no gameplay-mod dependency.
+Install the FOMOD with Mod Organizer 2 or Vortex. Do not keep more than one copy
+of `ConeShoutRuntimeVisuals.dll` installed.
 
-It:
+The required main file is a pure SKSE plugin and INI. The optional Soul Tear
+component adds `SoulTearCone.esp`. The package contains no replacement NIFs.
 
-- converts vanilla Dawnguard Soul Tear hit effects to a cone projectile
-- uses the original Dawnguard Soul Tear projectile NIF
-- keeps third-word Soul Tear damage at vanilla `300` EFIT magnitude
-- preserves Dawnguard's release sounds for all three Soul Tear words
-- keeps timed reanimation at 60 seconds
-- removes the Soul Tear reanimate condition and raises only reanimation magnitude
-- adds a hidden commanded-actor-limit perk while reanimation is active
+## Compatibility
 
-Load `SoulTearCone.esp` after any other plugin that edits Dawnguard Soul Tear records.
+The generic runtime filter requires both:
 
-## Build
+- a projectile whose runtime type is `ConeProjectile`; and
+- a source spell whose type is `VoicePower`.
 
-From `skse-plugin/`:
+Missile, beam, flame, explosion, scripted, and non-Voice delivery are not
+modified. Compatible mod-added shouts work automatically when they use the same
+`VoicePower + ConeProjectile` combination.
 
-```powershell
-cmake --preset vs2022
-cmake --build --preset release
-cmake --install build/vs2022 --config Release
-```
+## Building from source
 
-The install output is written to:
+The DLL uses CMake, vcpkg, Visual Studio 2022, and CommonLibSSE-NG:
 
 ```text
-skse-plugin/dist/Data/SKSE/Plugins
+cmake --preset vs2022
+cmake --build --preset release
 ```
 
-## License
-
-MIT
+The standalone Soul Tear patch builder is under `tools/SoulTearConeBuilder`.

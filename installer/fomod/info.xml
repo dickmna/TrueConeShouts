@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
   <Name>True Cone Shouts</Name>
-  <Author>Codex</Author>
-  <Version>1.3.0</Version>
-  <Description>Required True Cone Shouts SKSE main file with an optional standalone Dawnguard Soul Tear overhaul.</Description>
+  <Author>dickmna</Author>
+  <Version>1.3.1</Version>
+  <Description>Runtime shout cone collision and VFX correction, with an optional standalone Dawnguard Soul Tear overhaul.</Description>
 </fomod>
