@@ -9,9 +9,11 @@
         <group name="True Cone Shouts" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="True Cone Shouts Main File">
-              <description>Required SKSE plugin and configuration for widened shout collision and runtime VFX.</description>
+              <description>Required SKSE plugin and configuration for widened shout collision and enlarged original VFX.</description>
               <files>
-                <folder source="core" destination="" priority="0" />
+                <folder source="core/Data" destination="" priority="0" />
+                <file source="core/README.md" destination="Docs/True Cone Shouts/README.md" priority="0" />
+                <file source="core/CHANGELOG.md" destination="Docs/True Cone Shouts/CHANGELOG.md" priority="0" />
               </files>
               <typeDescriptor>
                 <type name="Required" />
@@ -27,7 +29,7 @@
         <group name="Soul Tear" type="SelectAny">
           <plugins order="Explicit">
             <plugin name="SoulTearCone">
-              <description>Optional standalone Dawnguard Soul Tear overhaul. Adds the cone projectile, vanilla magnitude damage, and 60-second unrestricted reanimation. No gameplay-mod dependency.</description>
+              <description>Optional complete v1.2.1 Dawnguard Soul Tear overhaul. Converts Soul Tear to a cone projectile, retains its damage/reanimation/perk changes, and uses the original Dawnguard NIF. TCS applies uniform 4x enlargement without extra internal core-node transforms.</description>
               <files>
                 <folder source="optional/SoulTearCone" destination="" priority="0" />
               </files>

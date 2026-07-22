@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using Mutagen.Bethesda.Strings;
 
 const string defaultGameData = @"D:\SteamLibrary\steamapps\common\Skyrim Special Edition\Data";
 
@@ -69,19 +70,27 @@ foreach (var (group, formId, editorId) in new (IGroupGetter<IMagicEffectGetter> 
     var effect = patch.MagicEffects.GetOrAddAsOverride(source);
     effect.TargetType = TargetType.Aimed;
     effect.Projectile.SetTo(coneProjectile.FormKey);
+    if (formId == 0x007CB3)
+    {
+        effect.Name = EnglishText("Soul Tear Trap");
+        effect.Description = EnglishText("If target dies within <dur> seconds, fills a soul gem.");
+    }
 }
 
 var soulTear1 = patch.Spells.GetOrAddAsOverride(vanillaSoulTear1);
+soulTear1.Name = EnglishText("Soul Tear");
 soulTear1.Flags = SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect;
 soulTear1.Effects.Clear();
 soulTear1.Effects.Add(CopyEffect(vanillaSoulTear1, new FormKey(dawnguardKey, 0x015714), magnitude: 0.5f));
 
 var soulTear2 = patch.Spells.GetOrAddAsOverride(vanillaSoulTear2);
+soulTear2.Name = EnglishText("Soul Tear");
 soulTear2.Flags = SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect;
 soulTear2.Effects.Clear();
 soulTear2.Effects.Add(CopyEffect(vanillaSoulTear2, new FormKey(dawnguardKey, 0x01AA33), magnitude: 0.5f));
 
 var soulTear3 = patch.Spells.GetOrAddAsOverride(vanillaSoulTear3);
+soulTear3.Name = EnglishText("Soul Tear");
 soulTear3.Flags = SpellDataFlag.IgnoreResistance | SpellDataFlag.NoAbsorbOrReflect;
 soulTear3.Effects.Clear();
 soulTear3.Effects.Add(CopyEffect(vanillaSoulTear3, new FormKey(dawnguardKey, 0x007CB5), magnitude: 300.0f));
@@ -90,6 +99,8 @@ soulTear3.Effects.Add(CopyEffect(vanillaSoulTear3, new FormKey(dawnguardKey, 0x0
 
 var reanimateEffectSource = GetRecord(dawnguard.MagicEffects, dawnguardKey, 0x007CB4, "DLC01_SoulTearReanimateFFAimed");
 var reanimateEffect = patch.MagicEffects.GetOrAddAsOverride(reanimateEffectSource);
+reanimateEffect.Name = EnglishText("Soul Tear Reanimate");
+reanimateEffect.Description = EnglishText("Reanimate a powerful dead body to fight for you for <dur> seconds.");
 reanimateEffect.Conditions.Clear();
 reanimateEffect.TargetType = TargetType.TargetActor;
 reanimateEffect.Projectile.Clear();
@@ -110,6 +121,7 @@ reanimateEffect.PerkToApply.SetTo(commandLimitPerk.FormKey);
 var reanimateSpellSource = GetRecord(dawnguard.Spells, dawnguardKey, 0x007CBA, "DLC01SoulRendReanimateSpell");
 var reanimateSpell = patch.Spells.GetOrAddAsOverride(reanimateSpellSource);
 reanimateSpell.EditorID = "STC_DLC01SoulTearUnlimitedTimedReanimateSpell";
+reanimateSpell.Name = EnglishText("Souless Shambler");
 reanimateSpell.Effects.Clear();
 var reanimateSpellEffect = new Effect();
 reanimateSpellEffect.BaseEffect.SetTo(reanimateEffect.FormKey);
@@ -142,19 +154,22 @@ File.WriteAllText(
     Requirements:
 
     - Skyrim SE/AE with Dawnguard
-    - True Cone Shouts 1.2.0 or newer, if you want the enlarged cone VFX
+    - True Cone Shouts 1.3.0
 
     What it changes:
 
     - Converts vanilla Dawnguard Soul Tear damage and soul-trap hit effects to a new Cone projectile.
     - Uses the original Dawnguard Soul Tear projectile NIF: `DLC01\Magic\DLC01_SoulRendProjectile.nif`.
-    - Keeps the source records as Voice spells so True Cone Shouts can scale the cone projectile VFX.
+    - Keeps the source records as Voice spells so True Cone Shouts can patch the cone collision.
     - Keeps vanilla third-word Soul Tear damage at 300, stored as EFIT magnitude for magnitude-scaling mods.
     - Uses Soul Tear Instant Death style first/second-word stagger magnitudes.
     - Preserves Dawnguard's release sounds for all three Soul Tear words.
+    - Uses stable vanilla English names and descriptions for overridden records.
     - Keeps timed reanimation at 60 seconds.
     - Removes the Soul Tear reanimate magic effect condition and raises only the reanimation magnitude to 99999.
     - Applies a hidden perk that raises commanded actor limit by 100 while the reanimation effect is active.
+    - True Cone Shouts applies uniform 4x root enlargement and density compensation while skipping extra internal core-node transforms.
+    - Contains no NIF assets.
 
     Load order:
 
@@ -164,6 +179,8 @@ File.WriteAllText(
     """);
 
 Console.WriteLine(Path.Combine(outputDir, patchKey.FileName));
+
+static TranslatedString EnglishText(string value) => new(Language.English, value);
 
 static T GetRecord<T>(IGroupGetter<T> group, ModKey master, uint formId, string editorId)
     where T : class, IMajorRecordGetter

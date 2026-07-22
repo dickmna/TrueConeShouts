@@ -1,16 +1,26 @@
 # True Cone Shouts - Shout Cone Fix 1.3.0
 
-Installer and optional-component update. The main SKSE DLL is unchanged from 1.2.0.
+Production release based on the user-tested v1.2 visual path.
 
 ## 1.3.0 changes
 
-- Makes `SoulTearCone.esp` standalone with only `Skyrim.esm`, `Update.esm`, and `Dawnguard.esm` as masters.
-- Uses vanilla Dawnguard Soul Tear records directly and preserves all three release sounds.
-- Keeps the cone projectile, original Soul Tear NIF, vanilla `300` third-word magnitude damage, and 60-second unrestricted reanimation behavior.
-- Changes the FOMOD to two pages: a required main DLL page and an optional Soul Tear overhaul page.
+- Uses fixed `4.0x` enlargement for eligible Voice Power cone projectile VFX.
+- Adds non-accumulating `2.2` density compensation for enlarged translucent and
+  additive effects.
+- Excludes Cyclone and Bend Will from density compensation only; their `4.0x`
+  VFX and collision correction remain active.
+- Keeps generic support for mod-added `VoicePower + ConeProjectile` shouts.
+- Includes the complete standalone v1.2.1 `SoulTearCone.esp` as an optional
+  FOMOD component, retaining its damage/reanimation/perk changes.
+- Soul Tear references the original Dawnguard NIF and receives uniform root-only
+  `4.0x` enlargement plus density compensation. Its internal v1.2 core-node
+  secondary scale and translation are skipped.
+- Ships no NIF assets.
 
-## Install
+## FOMOD
 
-Install with MO2 or Vortex. The first page is required. Select SoulTearCone on the second page only when the Soul Tear overhaul is wanted.
+1. Install the required True Cone Shouts DLL and INI.
+2. Optionally select SoulTearCone on the second page.
 
-Load `SoulTearCone.esp` after any other plugin that edits Dawnguard Soul Tear records.
+Load `SoulTearCone.esp` after any other plugin that edits Dawnguard Soul Tear
+records. Do not keep multiple copies of `ConeShoutRuntimeVisuals.dll` installed.
