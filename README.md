@@ -1,63 +1,57 @@
-# True Cone Shouts
+# True Cone Shouts 1.3.0
 
-True Cone Shouts is a Skyrim SE/AE SKSE plugin that widens narrow cone shout collision and runtime VFX without requiring an ESP.
+True Cone Shouts is an SKSE/CommonLibSSE-NG runtime plugin for Skyrim SE/AE.
+It widens eligible shout cone collision and enlarges the original projectile VFX
+without shipping replacement NIF assets.
 
-Version 1.2.0 added limited inner-core visual scaling for Soul Tear-style projectile assets, so widened cone haze does not leave the central projectile visually undersized. Version 1.3.0 makes the optional SoulTearCone overhaul standalone and restructures the installer into a required main-file page followed by an optional Soul Tear page.
+## 1.3.0 release behavior
 
-## Contents
+- Applies to any runtime `ConeProjectile` whose source spell is a Voice Power,
+  including compatible mod-added shouts.
+- Uses the user-tested v1.2 local-transform VFX path with a fixed `4.0x` scale.
+- Uses `2.2` density compensation so enlarged translucent and additive effects
+  retain their visual weight.
+- Excludes Cyclone and Bend Will from density compensation only. Their collision
+  and `4.0x` VFX enlargement remain active.
+- Gives Soul Tear's original NIF a uniform root `4.0x` enlargement and normal
+  `2.2` density compensation, while skipping v1.2's extra internal core-node
+  scale and translation so the original VFX structure is preserved.
+- Defaults to all eligible shooters: player, NPCs, dragons, and mod-added actors.
 
-- `skse-plugin/` - CommonLibSSE-NG plugin source for `ConeShoutRuntimeVisuals.dll`.
-- `tools/SoulTearConeBuilder/` - Mutagen-based builder for the optional `SoulTearCone.esp` patch.
-- `installer/fomod/` - FOMOD metadata for the combined installer.
-- `release-notes/` - Nexus-style release notes.
+## FOMOD choices
 
-## Main File
+1. **True Cone Shouts Main File** — required DLL and INI.
+2. **SoulTearCone** — optional standalone Dawnguard overhaul from v1.2.1. It
+   converts Soul Tear delivery to a cone projectile, preserves its damage and
+   sound design, and retains the timed unrestricted-reanimation changes and
+   hidden commanded-actor-limit perk. It uses the original Dawnguard NIF.
 
-The main plugin installs:
+`SoulTearCone.esp` is an ESP and is not ESL-flagged. It contains no NIF assets,
+references `DLC01\Magic\DLC01_SoulRendProjectile.nif`, and the DLL enlarges that
+original VFX uniformly rather than modifying its internal node layout.
 
-```text
-Data/SKSE/Plugins/ConeShoutRuntimeVisuals.dll
-Data/SKSE/Plugins/ConeShoutRuntimeVisuals.ini
-```
-
-It requires:
+## Requirements
 
 - SKSE64
 - Address Library for SKSE Plugins
 - Skyrim SE/AE runtime supported by CommonLibSSE-NG
+- Dawnguard for the optional SoulTearCone plugin
 
-## Optional FOMOD Component
+## Installation
 
-`SoulTearCone.esp` is an optional standalone FOMOD component for vanilla Dawnguard Soul Tear. It has no gameplay-mod dependency.
+Install the FOMOD through Mod Organizer 2 or Vortex. Do not keep multiple copies
+of `ConeShoutRuntimeVisuals.dll` installed at the same time.
 
-It:
+## Building from source
 
-- converts vanilla Dawnguard Soul Tear hit effects to a cone projectile
-- uses the original Dawnguard Soul Tear projectile NIF
-- keeps third-word Soul Tear damage at vanilla `300` EFIT magnitude
-- preserves Dawnguard's release sounds for all three Soul Tear words
-- keeps timed reanimation at 60 seconds
-- removes the Soul Tear reanimate condition and raises only reanimation magnitude
-- adds a hidden commanded-actor-limit perk while reanimation is active
-
-Load `SoulTearCone.esp` after any other plugin that edits Dawnguard Soul Tear records.
-
-## Build
-
-From `skse-plugin/`:
-
-```powershell
-cmake --preset vs2022
-cmake --build --preset release
-cmake --install build/vs2022 --config Release
-```
-
-The install output is written to:
+The DLL uses CMake, vcpkg, Visual Studio 2022, and CommonLibSSE-NG. With
+`VCPKG_ROOT` configured:
 
 ```text
-skse-plugin/dist/Data/SKSE/Plugins
+cmake --preset vs2022
+cmake --build --preset release
 ```
 
-## License
-
-MIT
+The standalone Soul Tear patch builder is under `tools/SoulTearConeBuilder`.
+Pass the Skyrim `Data` directory as its first argument and an output directory
+as its second argument. It needs `Skyrim.esm`, `Update.esm`, and `Dawnguard.esm`.
