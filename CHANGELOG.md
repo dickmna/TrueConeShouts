@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.4.1
+
+- Updated the compatibility rebuild to CommonLibSSE-NG 10.0.1 for Steam
+  Skyrim 1.7.104 / SKSE64 2.3.1 / Address Library v13.
+- Replaced the removed BSGeometry property array with alphaProperty and
+  shaderProperty in density compensation and scene diagnostics.
+- Corrected the SKSE declaration to describe structure-dependent layout use;
+  unsupported runtimes return before installing either ConeProjectile hook.
+- Kept the 1.3.1 collision, VFX scaling, density defaults and optional Soul Tear
+  behavior. In-game behavior on 1.7.104 remains unverified.
+- Included third-party notices and license texts in the FOMOD documentation.
+
+## 1.4.0 (unpublished local compatibility rebuild)
+
+- Rebuilt for Skyrim 1.7.99 / SKSE64 2.3.0 with CommonLibSSE-NG 6.7.0.
+- Migrated geometry properties to the newer alpha/shader layout.
+- This local attempt was found in the 2026-08-26 session record; it was not
+  published to the current Nexus main file.
+
 ## 1.3.1
 
 - Retains the tested `4.0x` VFX starting scale and `2.2` density compensation

@@ -1,10 +1,20 @@
 # True Cone Shouts
 
-True Cone Shouts is an SKSE/CommonLibSSE-NG runtime plugin for Skyrim SE/AE.
+True Cone Shouts is an SKSE/CommonLibSSE-NG runtime plugin for Steam Skyrim 1.7.104.
 It widens eligible shout cone collision and enlarges the original projectile VFX
 without replacing NIF files.
 
-## Version 1.3.1
+## Version 1.4.1
+
+For Skyrim 1.7.104 / SKSE64 2.3.1. Skyrim 1.6.1170 users should keep 1.3.1; this is a runtime compatibility update, with the same cone and VFX defaults.
+
+Version 1.4.1 updates the unreleased 1.4.0 compatibility rebuild to
+CommonLibSSE-NG 10.0.1, Skyrim 1.7.104, SKSE64 2.3.1 and Address Library v13.
+It uses the current alpha/shader geometry fields and correct structure-dependent
+SKSE metadata. Unsupported runtimes are rejected before hooks are installed.
+Cone collision and VFX defaults remain those of 1.3.1. Compilation and package
+validation do not substitute for an in-game test; this release has not been
+verified in a running game.
 
 - Applies to any runtime `ConeProjectile` cast by a `VoicePower`, including
   compatible mod-added shouts and shouts used by the player, NPCs, and dragons.
@@ -50,9 +60,9 @@ plugin that edits Dawnguard Soul Tear records.
 
 ## Requirements
 
-- SKSE64
-- Address Library for SKSE Plugins
-- A Skyrim SE/AE runtime supported by CommonLibSSE-NG
+- Steam Skyrim Special Edition / Anniversary Edition 1.7.104.0
+- SKSE64 2.3.1
+- Address Library for SKSE Plugins v13, with the 1.7.104 database
 - Dawnguard for the optional SoulTearCone component
 
 ## Installation
@@ -76,11 +86,35 @@ modified. Compatible mod-added shouts work automatically when they use the same
 
 ## Building from source
 
-The DLL uses CMake, vcpkg, Visual Studio 2022, and CommonLibSSE-NG:
+The DLL uses CMake, vcpkg, Visual Studio 2022, and CommonLibSSE-NG 10.0.1.
+The matching dependency source is included at `dependencies/CommonLibSSE-NG-10.0.1`, or pass another matching checkout
+using `-DCOMMONLIBSSE_PATH=...` when configuring `skse-plugin`:
 
 ```text
-cmake --preset vs2022
-cmake --build --preset release
+cmake --preset vs2022 -S skse-plugin
+cmake --build skse-plugin/build/vs2022 --config Release
 ```
 
 The standalone Soul Tear patch builder is under `tools/SoulTearConeBuilder`.
+It restores the pinned `Mutagen.Bethesda.Skyrim` 0.53.1 package. The matching
+`tools/SoulTearConeVerifier` checks the generated binary record identities and
+Soul Tear delivery, damage, and timed-reanimation fields.
+
+To reuse an installed CommonLibSSE-NG 10.0.1, configure with
+`-DTRUECONE_USE_INSTALLED_COMMONLIB=ON` and include its install prefix and
+the dependency prefixes in `CMAKE_PREFIX_PATH`. Its compiler, CRT, and layout
+flags must match this plugin: MSVC, dynamic CRT, SE and AE enabled, VR disabled.
+
+Set `VCPKG_ROOT` to your vcpkg checkout before configuring. Dependency versions,
+compiler details and flags are recorded in `BUILD_INFO.md`; matching dependency
+sources and their licenses are in `dependencies/`. Player packages contain
+runtime files and licenses; the complete corresponding source is in this repository.
+
+Alternatively, build the bundled dependency sources with `./scripts/BuildDependencies.ps1`.
+Then configure with `-DTRUECONE_USE_INSTALLED_COMMONLIB=ON` and
+`-DCMAKE_PREFIX_PATH=../build/commonlib-installed` (use an absolute prefix if invoking
+CMake from another directory). `-CheckOnly` checks the dependency source paths without building.
+
+Create the player FOMOD with `python scripts/package-release.py --data <installed-Data-dir>
+--soul-tear <SoulTearCone.esp> --output <release.zip>`. This allowlist excludes source,
+debug files and nested archives, and keeps only one active root installer.

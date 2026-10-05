@@ -613,12 +613,7 @@ namespace
 		}
 
 		auto& runtimeData = a_geometry->GetGeometryRuntimeData();
-		for (std::uint32_t index = 0; index < RE::BSGeometry::States::kTotal; ++index) {
-			if (auto* shader = netimmerse_cast<RE::BSShaderProperty*>(runtimeData.properties[index].get())) {
-				return shader;
-			}
-		}
-		return nullptr;
+		return runtimeData.shaderProperty.get();
 	}
 
 	[[nodiscard]] GeometryBlendInfo GetGeometryBlendInfo(
@@ -628,18 +623,15 @@ namespace
 		GeometryBlendInfo result;
 		if (a_geometry) {
 			auto& runtimeData = a_geometry->GetGeometryRuntimeData();
-			for (std::uint32_t index = 0; index < RE::BSGeometry::States::kTotal; ++index) {
-				if (auto* alpha = netimmerse_cast<RE::NiAlphaProperty*>(runtimeData.properties[index].get());
-				    alpha && alpha->GetAlphaBlending()) {
-					const auto source = alpha->GetSrcBlendMode();
-					const auto destination = alpha->GetDestBlendMode();
-					result.known = true;
-					result.source = static_cast<std::int32_t>(source);
-					result.destination = static_cast<std::int32_t>(destination);
-					result.additive = destination == RE::NiAlphaProperty::AlphaFunction::kOne &&
-					                  source != RE::NiAlphaProperty::AlphaFunction::kZero;
-					return result;
-				}
+			if (auto* alpha = runtimeData.alphaProperty.get(); alpha && alpha->GetAlphaBlending()) {
+				const auto source = alpha->GetSrcBlendMode();
+				const auto destination = alpha->GetDestBlendMode();
+				result.known = true;
+				result.source = static_cast<std::int32_t>(source);
+				result.destination = static_cast<std::int32_t>(destination);
+				result.additive = destination == RE::NiAlphaProperty::AlphaFunction::kOne &&
+				                  source != RE::NiAlphaProperty::AlphaFunction::kZero;
+				return result;
 			}
 		}
 
@@ -945,8 +937,12 @@ namespace
 				reinterpret_cast<std::uintptr_t>(runtimeData.rendererData),
 				reinterpret_cast<std::uintptr_t>(runtimeData.skinInstance.get()));
 
-			for (std::uint32_t propertyIndex = 0; propertyIndex < RE::BSGeometry::States::kTotal; ++propertyIndex) {
-				auto* property = runtimeData.properties[propertyIndex].get();
+			const std::array<RE::NiProperty*, 2> properties{
+				runtimeData.alphaProperty.get(),
+				runtimeData.shaderProperty.get()
+			};
+			for (std::uint32_t propertyIndex = 0; propertyIndex < properties.size(); ++propertyIndex) {
+				auto* property = properties[propertyIndex];
 				if (!property) {
 					continue;
 				}
@@ -1550,6 +1546,18 @@ namespace
 	}
 }
 
+SKSEPluginVersion = []() constexpr {
+	SKSE::PluginVersionData data;
+	data.PluginVersion({ 1, 4, 1, 0 });
+	data.PluginName("ConeShoutRuntimeVisuals");
+	data.AuthorName("dickmna");
+	data.UsesAddressLibrary();
+	data.UsesUpdatedStructs();
+	data.CompatibleVersions({ { 1, 7, 104, 0 } });
+	data.MinimumRequiredXSEVersion({ 2, 3, 1, 0 });
+	return data;
+}();
+
 SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
@@ -1564,7 +1572,18 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 		spdlog::set_default_logger(std::move(log));
 	}
 
+	// Check before loading settings or writing either ConeProjectile vtable hook.
+	// The release is restricted to the Steam runtime whose structure layouts were
+	// reviewed against CommonLibSSE-NG 10.0.1; its bundled library also supports
+	// other runtimes, which are not validated by this plugin release.
+	if (a_skse->RuntimeVersion() != REL::Version{ 1, 7, 104, 0 }) {
+		SKSE::log::error("True Cone Shouts 1.4.1 requires Steam Skyrim 1.7.104; refusing to install hooks on {}",
+			a_skse->RuntimeVersion().string());
+		return false;
+	}
+
 	LoadSettings();
 	InstallHooks();
+	SKSE::log::info("ConeShoutRuntimeVisuals v1.4.1 loaded (CommonLibSSE-NG 10.0.1; Skyrim 1.7.104; SKSE 2.3.1)");
 	return true;
 }

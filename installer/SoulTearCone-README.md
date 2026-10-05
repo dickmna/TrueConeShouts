@@ -1,11 +1,11 @@
 # SoulTearCone
 
-Optional standalone Dawnguard Soul Tear overhaul for True Cone Shouts 1.3.1.
+Optional standalone Dawnguard Soul Tear overhaul for True Cone Shouts 1.4.1.
 
 ## Requirements
 
-- Skyrim SE/AE with Dawnguard
-- True Cone Shouts 1.3.1 for the enlarged cone VFX
+- Steam Skyrim 1.7.104 with Dawnguard
+- True Cone Shouts 1.4.1 for the enlarged cone VFX
 
 ## Changes retained from v1.2.1
 

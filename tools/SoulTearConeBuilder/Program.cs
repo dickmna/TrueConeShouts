@@ -30,7 +30,7 @@ using var dawnguard = SkyrimMod.CreateFromBinaryOverlay(dawnguardPath, SkyrimRel
 
 var masters = new[] { skyrimKey, updateKey, dawnguardKey };
 var patch = new SkyrimMod(patchKey, SkyrimRelease.SkyrimSE);
-patch.ModHeader.Author = "Codex";
+patch.ModHeader.Author = "dickman290";
 patch.ModHeader.Description = "Standalone Soul Tear overhaul for True Cone Shouts. Requires Dawnguard only. Converts vanilla Soul Tear into a cone projectile with original Soul Tear art, vanilla damage in EFIT magnitude, runtime visual scaling compatibility, and no level/category limit on timed reanimation.";
 patch.ModHeader.MasterReferences.Clear();
 foreach (var master in masters)
@@ -154,7 +154,7 @@ File.WriteAllText(
     Requirements:
 
     - Skyrim SE/AE with Dawnguard
-    - True Cone Shouts 1.3.1
+    - True Cone Shouts 1.4.1 (Steam Skyrim 1.7.104 / SKSE64 2.3.1)
 
     What it changes:
 

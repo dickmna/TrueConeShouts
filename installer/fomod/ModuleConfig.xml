@@ -2,18 +2,22 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
   <moduleName>True Cone Shouts</moduleName>
   <moduleImage path="" />
-
   <installSteps order="Explicit">
     <installStep name="Main File">
       <optionalFileGroups order="Explicit">
         <group name="True Cone Shouts" type="SelectExactlyOne">
           <plugins order="Explicit">
             <plugin name="True Cone Shouts Main File">
-              <description>Required True Cone Shouts v1.3.1 SKSE plugin and configuration.</description>
+              <description>Required True Cone Shouts v1.4.1 for Steam Skyrim 1.7.104, SKSE64 2.3.1 and Address Library v13.</description>
               <files>
                 <folder source="core/Data" destination="" priority="0" />
-                <file source="core/README.md" destination="Docs/True Cone Shouts/README.md" priority="0" />
-                <file source="core/CHANGELOG.md" destination="Docs/True Cone Shouts/CHANGELOG.md" priority="0" />
+                <file source="core/README.md" destination="Docs/TrueConeShouts/README.md" priority="0" />
+                <file source="core/CHANGELOG.md" destination="Docs/TrueConeShouts/CHANGELOG.md" priority="0" />
+                <file source="core/THIRD_PARTY.md" destination="Docs/TrueConeShouts/THIRD_PARTY.md" priority="0" />
+                <file source="core/LICENSE" destination="Docs/TrueConeShouts/LICENSE" priority="0" />
+                <folder source="core/licenses" destination="Docs/TrueConeShouts/licenses" priority="0" />
+                <file source="core/SOURCE.txt" destination="Docs/TrueConeShouts/SOURCE.txt" priority="0" />
+                <file source="core/BUILD_INFO.md" destination="Docs/TrueConeShouts/BUILD_INFO.md" priority="0" />
               </files>
               <typeDescriptor>
                 <type name="Required" />
@@ -23,7 +27,6 @@
         </group>
       </optionalFileGroups>
     </installStep>
-
     <installStep name="Optional Soul Tear Overhaul">
       <optionalFileGroups order="Explicit">
         <group name="Soul Tear" type="SelectAny">

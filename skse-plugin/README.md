@@ -3,7 +3,12 @@
 `ConeShoutRuntimeVisuals.dll` patches active Skyrim `ConeProjectile` instances
 whose source spell is a `VoicePower`.
 
-## Version 1.3.1 defaults
+## Version 1.4.1 defaults
+
+Targets Steam Skyrim 1.7.104.0 / SKSE64 2.3.1 / Address Library v13.
+Built with CommonLibSSE-NG 10.0.1. Runtime metadata declares structure use and
+the load routine rejects other runtimes before installing hooks. No game session
+was used to validate this update.
 
 ```ini
 TargetConeDegrees = 15.0
@@ -34,4 +39,6 @@ cmake --build --preset release
 cmake --install build/vs2022 --config Release
 ```
 
-Requires Visual Studio 2022, CMake, vcpkg, and CommonLibSSE-NG.
+Requires Visual Studio 2022, CMake, vcpkg, and CommonLibSSE-NG 10.0.1.
+The matching dependency source is in `../dependencies/CommonLibSSE-NG-10.0.1`, or pass
+`-DCOMMONLIBSSE_PATH=...` to the configure command.
